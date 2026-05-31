@@ -41,19 +41,21 @@ The signature trick is the **mask geometry**. Inside a fixed `viewBox="0 0 1200 
 
 1. A `<mask>` is an **overfilled white rect** (`-1200,-1200` to `2400,2400`) **minus** a
    black `<text>` of your wordmark — so the mask is "show everything except the letters."
-2. That mask is applied to a **dark rectangle that's also overfilled** well beyond the
-   viewBox. The result: a solid dark field covering the entire screen, with the wordmark
-   punched out as a transparent window onto the artwork beneath.
+2. That mask is applied to an equally **overfilled dark rectangle**. The result: a solid
+   dark field covering the entire screen, with the wordmark punched out as a transparent
+   window onto the photo beneath.
 
-Because both rects extend far past the viewBox, the dark field **always covers the screen**
-no matter how the overlay is scaled — so as scroll shrinks the overlay from a huge scale
-down to `1`, the letter-window appears to shrink into place without ever exposing an edge.
+Crucially, the dark field itself is **never scaled or moved** — it's a fixed full-screen
+layer, so it can't expose an edge on any device or viewport size. The zoom instead comes
+from scaling **only the cutout letters** (the `<text>`, wrapped in `.mask-letters`) from
+large down to their final size, so the window appears to shrink into place while the dark
+field stays locked to the screen.
 
-The scroll timeline (one `ScrollTrigger`, `scrub`-bound, pinned over `500%` of scroll) runs
+The scroll timeline (one `ScrollTrigger`, `scrub`-bound, pinned over `400%` of scroll) runs
 four overlapping phases against `self.progress`:
 
 1. **Crossfade** the solid wordmark out and the dark cutout field in.
-2. **Zoom** the background out (`1.15 → 1`) while **shrinking the cutout** (`INITIAL_SCALE → 1`).
+2. **Zoom** the background out (`1.15 → 1`) while **shrinking the cutout letters** (`INITIAL_SCALE → 1`).
 3. **Wash** a neon gradient over the top once the reveal is fully formed.
 4. **Reveal** the gradient headline bottom-to-top with `clip-path`.
 

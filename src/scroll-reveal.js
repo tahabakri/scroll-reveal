@@ -21,9 +21,10 @@ const logo = document.querySelector(".hero-logo");
 const prompt = document.querySelector(".scroll-prompt");
 const fade = document.querySelector(".fade-overlay");
 const overlay = document.querySelector(".overlay");
+const maskLetters = document.querySelector(".mask-letters");
 const heading = document.querySelector(".overlay-copy h1");
 
-const INITIAL_SCALE = 14;     // how zoomed-in the cutout starts (big = full reveal)
+const INITIAL_SCALE = 8;      // how zoomed-in the cutout letters start (big = full reveal)
 const FADE_END = 0.12;        // crossfade: solid wordmark out, dark cutout field in
 const SCALE_END = 0.70;       // cutout fully formed by here (kept clear before the wash)
 const WASH_START = 0.74, WASH_END = 0.90;   // light wash, after the reveal is visible
@@ -34,7 +35,8 @@ const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 if (reduce) {
   // static, no motion: show the formed cutout (the signature visual)
   gsap.set(bg, { scale: 1 });
-  gsap.set(overlay, { scale: 1, opacity: 1 });
+  gsap.set(overlay, { opacity: 1 });
+  gsap.set(maskLetters, { scale: 1, svgOrigin: "600 600" });
   gsap.set([logo, prompt], { opacity: 0 });
   gsap.set(fade, { opacity: 0 });
   heading.style.opacity = "0";
@@ -42,7 +44,7 @@ if (reduce) {
   ScrollTrigger.create({
     trigger: ".hero",
     start: "top top",
-    end: "+=500%",      // long scroll distance for a slow, cinematic move
+    end: "+=400%",      // scroll distance for a slow, cinematic move
     pin: true,
     pinSpacing: true,
     scrub: 1,
@@ -58,7 +60,7 @@ if (reduce) {
       // 2 — zoom bg out (1.5→1) + shrink the cutout (big→1); finishes before the wash
       const n = clamp(p / SCALE_END);
       gsap.set(bg, { scale: 1.15 - 0.15 * n });
-      gsap.set(overlay, { scale: INITIAL_SCALE * Math.pow(1 - n, 4) + 1 });
+      gsap.set(maskLetters, { scale: INITIAL_SCALE * Math.pow(1 - n, 4) + 1, svgOrigin: "600 600" });
 
       // 3 — wash to light, only AFTER the cutout reveal is fully visible
       gsap.set(fade, { opacity: clamp((p - WASH_START) / (WASH_END - WASH_START)) });
