@@ -1,0 +1,7 @@
+# Normalise line endings to LF in the repository.
+* text=auto eol=lf
+
+# Treat images as binary.
+*.jpg binary
+*.jpeg binary
+*.png binary
