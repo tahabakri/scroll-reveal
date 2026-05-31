@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>scroll-reveal — SVG logo-mask reveal on scroll</title>
+  <meta name="description" content="An SVG logo-mask reveal driven by scroll — hero zoom-out, a wordmark-shaped window onto a photo, then a gradient headline. Vanilla JS + GSAP ScrollTrigger." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <nav>
+    <a class="logo" href="#">SCROLL-REVEAL</a>
+    <div class="links">
+      <a href="https://github.com/tahabakri/scroll-reveal" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-bg-container">
+      <!-- The reveal photo. Swap public/hero.jpg for your own image (or a CC0 one from Unsplash/Pexels). Remove the src to fall back to the CSS gradient art. -->
+      <img class="hero-photo" alt="Miami synthwave sunset" src="/hero.jpg" />
+      <div class="hero-bg"></div>
+    </div>
+
+    <div class="hero-logo">REVEAL</div>
+    <p class="scroll-prompt">scroll</p>
+
+    <div class="overlay">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <mask id="logoMask">
+            <rect x="-1200" y="-1200" width="3600" height="3600" fill="white" />
+            <text x="600" y="600" text-anchor="middle" dominant-baseline="central" fill="black" class="mask-text">REVEAL</text>
+          </mask>
+        </defs>
+        <rect x="-1200" y="-1200" width="3600" height="3600" fill="#160a2e" mask="url(#logoMask)" />
+      </svg>
+    </div>
+
+    <div class="fade-overlay"></div>
+
+    <div class="overlay-copy"><h1>Reveal<br>anything.</h1></div>
+  </section>
+
+  <section class="about">
+    <p class="label">What it is</p>
+    <h2>A scroll-driven reveal, in a single file.</h2>
+    <p class="body">scroll-reveal hides any background — a photo, a poster, a gradient — behind your wordmark or logo, then opens it like a window as the page scrolls. <b>Built with GSAP ScrollTrigger and an SVG mask</b>, it's a couple hundred lines of vanilla JS, no framework, MIT-licensed and free to drop into any page.</p>
+    <div class="features">
+      <div><h3>SVG text mask</h3><p>The cutout is just an SVG text element — swap one string to reveal your own word or logo. No path-tracing, no design tool round-trip.</p></div>
+      <div><h3>Scroll-scrubbed</h3><p>Every frame is tied to scroll position through ScrollTrigger, so the motion stays locked to the visitor's pace and feels smooth on any device.</p></div>
+      <div><h3>Drop-in</h3><p>One HTML file, one image, two npm dependencies. Fork it, change the word and the photo, and ship — the whole thing is yours to edit.</p></div>
+    </div>
+  </section>
+
+  <section class="outro">
+    <p class="eyebrow">Open-source · MIT · free to use</p>
+    <h2>Fork it<br>freely.</h2>
+    <a class="cta" href="https://github.com/tahabakri/scroll-reveal" target="_blank" rel="noopener">View on GitHub →</a>
+    <a class="credit" href="#">Scroll-reveal technique inspired by the GTA VI site teardown · original branding &amp; art</a>
+  </section>
+
+  <script type="module" src="/src/scroll-reveal.js"></script>
+</body>
+</html>
