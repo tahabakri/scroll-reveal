@@ -24,6 +24,15 @@ const overlay = document.querySelector(".overlay");
 const maskLetters = document.querySelector(".mask-letters");
 const heading = document.querySelector(".overlay-copy h1");
 
+// On landscape the square viewBox is sliced to cover; on portrait that crops the
+// wordmark (you'd only see the middle letters). Switch to "meet" on portrait so the
+// whole word fits the screen width — the overfilled dark rect still covers the viewport.
+const svg = document.querySelector(".overlay svg");
+const portraitMQ = window.matchMedia("(max-aspect-ratio: 1 / 1)");
+const applyAspect = () => svg.setAttribute("preserveAspectRatio", portraitMQ.matches ? "xMidYMid meet" : "xMidYMid slice");
+applyAspect();
+portraitMQ.addEventListener("change", applyAspect);
+
 const INITIAL_SCALE = 8;      // how zoomed-in the cutout letters start (big = full reveal)
 const FADE_END = 0.12;        // crossfade: solid wordmark out, dark cutout field in
 const SCALE_END = 0.70;       // cutout fully formed by here (kept clear before the wash)
